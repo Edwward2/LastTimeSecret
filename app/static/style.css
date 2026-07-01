@@ -1,0 +1,341 @@
+/* ===============================
+   Variables y temas
+================================ */
+
+:root {
+  --bg-main: #0f172a;
+  --bg-card: #020617;
+  --bg-input: #020617;
+
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+
+  --border-main: #1e293b;
+  --border-input: #334155;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --secondary: #334155;
+  --secondary-hover: #475569;
+
+  --success: #22c55e;
+  --error: #ef4444;
+  --warning: #f59e0b;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* Tema claro */
+[data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+
+  --text-main: #0f172a;
+  --text-muted: #475569;
+
+  --border-main: #e2e8f0;
+  --border-input: #cbd5f5;
+}
+
+/* ===============================
+   Reset base
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* ===============================
+   Layout
+================================ */
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ===============================
+   Tipografía
+================================ */
+
+h1 {
+  text-align: center;
+  margin-bottom: 0.4rem;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+}
+
+/* ===============================
+   Cards
+================================ */
+
+.card {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-main);
+}
+
+/* ===============================
+   Inputs
+================================ */
+
+textarea,
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: none;
+  overflow: hidden;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Inputs deshabilitados */
+input:disabled,
+textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===============================
+   Acciones
+================================ */
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button.secondary {
+  background: var(--secondary);
+}
+
+button.secondary:hover {
+  background: var(--secondary-hover);
+}
+
+button.danger {
+  background: var(--error);
+}
+
+button.danger:hover {
+  opacity: 0.9;
+}
+
+/* ===============================
+   Estados y mensajes
+================================ */
+
+.status {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.status.success {
+  color: var(--success);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.status.warning {
+  color: var(--warning);
+}
+
+/* ===============================
+   Enlace generado
+================================ */
+
+#secretUrl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ===============================
+   Configuración avanzada
+================================ */
+
+.config-panel {
+  margin-top: 1rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .config-panel {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.config-panel summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-muted);
+  list-style: none;
+}
+
+.config-panel[open] summary {
+  color: var(--text-main);
+  margin-bottom: 0.8rem;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.config-item label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* Checkbox */
+.config-item.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.config-item.checkbox label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+/* ===============================
+   Visor de secreto / documento
+================================ */
+
+.secret-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  max-height: 60vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+}
+
+/* ===============================
+   Warning / errores humanos
+================================ */
+
+.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--warning);
+  color: var(--warning);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+}
+
+.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--error);
+  color: var(--error);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+}
+
+/* ===============================
+   Links
+================================ */
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+
+/* ===============================
+   Utilidades
+================================ */
+
+.hidden {
+  display: none;
+}

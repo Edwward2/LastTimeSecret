@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secreto no disponible · LastSecret</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container error-layout">
+
+  <h1> Secreto no disponible</h1>
+
+  {% if reason == "expired" %}
+    <p class="error">
+       Este secreto ha expirado.<br>
+      El tiempo configurado por el creador se ha cumplido.
+    </p>
+
+  {% elif reason == "views" %}
+    <p class="error">
+       Este secreto ya alcanzó el límite de visualizaciones.<br>
+      Por seguridad, ha sido eliminado.
+    </p>
+
+  {% elif reason == "not_found" %}
+    <p class="error">
+       El secreto no existe o el enlace es incorrecto.
+    </p>
+
+  {% else %}
+    <p class="error">
+       El secreto ya no está disponible.<br>
+      No puede recuperarse por razones de seguridad.
+    </p>
+  {% endif %}
+
+  <!-- ACCIONES -->
+<div class="actions">
+
+  <a href="/" class="primary-button">
+     Crear un nuevo secreto
+  </a>
+
+  <button class="back-link" onclick="window.history.back()">
+    ⬅ Volver
+  </button>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

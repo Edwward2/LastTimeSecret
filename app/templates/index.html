@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LastSecret</title>
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="header">
+      <h1> LastSecret</h1>
+      <p class="subtitle">
+        Comparte información sensible de forma segura y controlada.
+      </p>
+
+      <!-- Toggle tema -->
+      <button id="themeToggle" class="theme-toggle">
+        🌙 / ☀️
+      </button>
+    </header>
+
+    <!-- ========================= -->
+    <!-- CREAR SECRETO -->
+    <section class="card">
+      <h2>Crear secreto</h2>
+
+      <!-- Texto secreto -->
+      <textarea
+        id="secretInput"
+        placeholder="Escribe aquí tu secreto"
+        oninput="autoResize(this)"
+      ></textarea>
+
+      <!-- ========================= -->
+      <!-- CONFIGURACIÓN -->
+      <details class="config-panel">
+        <summary> Configuración avanzada</summary>
+
+        <div class="config-grid">
+
+          <div class="config-item">
+            <label for="ttlInput"> Tiempo activo (horas)</label>
+            <input
+              type="number"
+              id="ttlInput"
+              min="1"
+              max="168"
+              value="1"
+            />
+          </div>
+
+          <div class="config-item checkbox">
+            <input
+              type="checkbox"
+              id="multiReadInput"
+            />
+            <label for="multiReadInput">
+              Permitir múltiples lecturas
+            </label>
+          </div>
+
+          <div class="config-item">
+            <label for="viewsInput">👁 Máx. de vistas</label>
+            <input
+              type="number"
+              id="viewsInput"
+              min="1"
+              max="100"
+              value="1"
+              disabled
+            />
+          </div>
+
+        </div>
+      </details>
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button id="createBtn">Crear enlace</button>
+        <button class="secondary" id="resetBtn">Limpiar</button>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- ENLACE GENERADO -->
+    <section id="linkBox" class="card hidden">
+      <h2>Enlace generado</h2>
+
+      <input
+        type="text"
+        id="secretUrl"
+        readonly
+      />
+
+      <div class="actions">
+        <button id="copyBtn"> Copiar enlace</button>
+        <span id="copyStatus" class="copy-status"></span>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- REVELAR SECRETO -->
+    <section class="card">
+      <h2>Revelar secreto</h2>
+
+      <input
+        type="text"
+        id="revealInput"
+        placeholder="Pega aquí el enlace o código"
+      />
+
+      <div class="actions">
+        <button id="revealBtn">Revelar</button>
+      </div>
+    </section>
+
+    <!-- ESTADO GLOBAL -->
+    <p id="status" class="status"></p>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

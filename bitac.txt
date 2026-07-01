@@ -1,0 +1,42 @@
+Obligatorio
+
+	Git
+	Docker
+	Docker Compose
+	Navegador moderno
+
+Opcional (solo si no usas Docker)
+	Python 3.10+
+	Redis
+
+LastSecret (root)
+├── app/                     
+│   ├── main.py               
+│   ├── models.py            
+│   ├── security.py          
+│   ├── storage.py           
+│   ├── templates/           
+│   │   ├── index.html       
+│   │   ├── reveal.html      
+│   │   └── expired.html     
+│   └── static/              
+│       ├── style.css        
+│       └── script.js        
+├── docker-compose.yml       
+├── Dockerfile               
+├── requirements.txt         
+└── README                   
+
+
+
+inciar aplciacion
+
+- docker start -a lastsecret_api   # Levanta contenedor ya creado
+
+- docker-compose up --build
+
+
+
+
+cargar archivo como secreto no funciona
+boton volver cuando el secreto ya expiro, o que regrese automaticamente

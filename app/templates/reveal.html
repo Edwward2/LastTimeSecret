@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Revelar secreto | LastSecret</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container reveal-layout">
+
+  <!-- ========================= -->
+  <!-- HEADER -->
+  <header class="reveal-header">
+    <h1> Secreto protegido</h1>
+    <p class="warning">
+      ⚠ Este contenido es sensible. Maneja la información con cuidado.
+    </p>
+  </header>
+
+  <!-- ========================= -->
+  <!-- CONTENIDO -->
+  <main class="reveal-content">
+
+    <!-- Estado inicial / errores -->
+    <div id="beforeReveal" class="center-box">
+      <button id="revealBtn" class="danger">
+         Revelar secreto
+      </button>
+      <p id="errorMsg" class="error hidden"></p>
+    </div>
+
+    <!-- Secreto -->
+    <article id="secretBox" class="secret-document hidden"></article>
+
+    <!-- Vistas -->
+    <p id="viewsLeft" class="views-left hidden"></p>
+
+  </main>
+
+  <!-- ========================= -->
+  <!-- FOOTER -->
+  <footer class="reveal-footer">
+
+    <button id="copyContentBtn" disabled>
+       Copiar contenido
+    </button>
+
+    <button id="downloadBtn" disabled>
+      ⬇ Descargar como .txt
+    </button>
+
+    <a href="/" class="back-link">
+      ⬅ Volver al inicio
+    </a>
+
+  </footer>
+
+</div>
+
+<script>
+const SID = "{{ sid }}";
+
+// =========================
+// Revelar secreto
+async function revealSecret() {
+  const revealBtn = document.getElementById("revealBtn");
+  const errorMsg = document.getElementById("errorMsg");
+  const secretBox = document.getElementById("secretBox");
+  const viewsLeftEl = document.getElementById("viewsLeft");
+  const copyBtn = document.getElementById("copyContentBtn");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  revealBtn.disabled = true;
+  errorMsg.classList.add("hidden");
+
+  try {
+    const res = await fetch(`/api/secrets/${SID}/reveal`, {
+      method: "POST"
+    });
+
+    if (!res.ok) {
+      errorMsg.textContent =
+        " El secreto no existe, expiró o ya fue utilizado.";
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    const data = await res.json();
+    const secretText = String(data.secret || "").trim();
+
+    secretBox.textContent = secretText;
+    viewsLeftEl.textContent = `Vistas restantes: ${data.views_left}`;
+
+    secretBox.classList.remove("hidden");
+    viewsLeftEl.classList.remove("hidden");
+
+    copyBtn.disabled = false;
+    downloadBtn.disabled = false;
+
+  } catch (err) {
+    errorMsg.textContent = "X Error inesperado al revelar el secreto.";
+    errorMsg.classList.remove("hidden");
+    console.error(err);
+  }
+}
+
+// =========================
+// Copiar contenido (FIX DEFINITIVO)
+document.getElementById("copyContentBtn").addEventListener("click", async () => {
+  const text = document.getElementById("secretBox").textContent;
+  if (!text) return;
+
+  try {
+    // Clipboard API moderna (HTTPS / localhost)
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      // Fallback clásico (IP local, Docker, HTTP)
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    alert(" Contenido copiado al portapapeles");
+
+  } catch (err) {
+    alert(" No se pudo copiar el contenido");
+    console.error(err);
+  }
+});
+
+// =========================
+// Descargar TXT
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  let text = document.getElementById("secretBox").textContent;
+  if (!text) return;
+
+  text = text.replace(/\r\n/g, "\n");
+
+  const blob = new Blob([text], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "secreto.txt";
+  document.body.appendChild(a);
+  a.click();
+
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+// =========================
+// Init
+document.getElementById("revealBtn")
+  .addEventListener("click", revealSecret);
+</script>
+
+</body>
+</html>
