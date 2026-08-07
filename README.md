@@ -1,178 +1,81 @@
+## LastSecret
 
-#  LastSecret
+Clon funcional inspirado en OneTimeSecret, desarrollado como proyecto de aprendizaje y portafolio, incorporando mejoras y funcionalidades propias.
 
-LastSecret es una aplicación web para compartir información sensible mediante enlaces temporales.
+Aplicación web para compartir información sensible mediante enlaces temporales y cifrados. Cada secreto se cifra antes de almacenarse y puede configurarse con un tiempo de expiración y un número máximo de visualizaciones. Al cumplirse cualquiera de las condiciones, el secreto deja de estar disponible.
 
-Cada secreto se cifra antes de almacenarse y solo puede recuperarse mientras cumpla las reglas definidas por su creador, como tiempo de vida y número máximo de visualizaciones.
+El proyecto fue desarrollado para practicar desarrollo backend, APIs REST, almacenamiento temporal, seguridad y despliegue mediante Docker, utilizando FastAPI, Redis y AES-256-GCM.
 
-El proyecto fue desarrollado como una demostración de arquitectura backend con FastAPI, Redis y criptografía moderna utilizando AES-256-GCM.
+## Funcionalidades
 
----
+* Creación de secretos mediante enlaces únicos.
+* Cifrado **AES-256-GCM**.
+* Almacenamiento temporal utilizando Redis.
+* TTL configurable.
+* Límite de visualizaciones.
+* Eliminación automática del secreto.
+* API REST con FastAPI.
+* Frontend HTML, CSS y JavaScript.
+* Docker Compose para ejecución local.
 
-# Características
+## Tecnologías
 
-- Compartir secretos mediante enlaces únicos.
-- Cifrado AES-256-GCM.
-- Secretos almacenados temporalmente en Redis.
-- Expiración automática mediante TTL.
-- Límite configurable de visualizaciones.
-- Eliminación automática después del último acceso.
-- Frontend integrado desarrollado en HTML, CSS y JavaScript.
-- Tema claro / oscuro.
-- Descarga del secreto como archivo TXT.
-- Copia rápida del enlace y del contenido.
-- API REST desarrollada con FastAPI.
-- Ejecución completa mediante Docker Compose.
+**Backend**
 
----
+* Python
+* FastAPI
+* Pydantic
+* Redis
+* Cryptography
 
-# Tecnologías
+**Frontend**
 
-## Backend
+* HTML5
+* CSS3
+* JavaScript
 
-- Python 3.11
-- FastAPI
-- Pydantic
-- Redis
-- Cryptography
-- Jinja2
+**Infraestructura**
 
-## Frontend
-
-- HTML5
-- CSS3
-- JavaScript (Vanilla)
-
-## Infraestructura
-
-- Docker
-- Docker Compose
-
----
-
-# Arquitectura
-
-```
-
-Usuario
-│
-▼
-Frontend (HTML + CSS + JavaScript)
-│
-▼
-FastAPI
-│
-├── Validación (Pydantic)
-│
-├── Cifrado AES-256-GCM
-│
-▼
-Redis
-(TTL + almacenamiento temporal)
-
-````
-
----
-
-# Funcionamiento
-
-1. El usuario escribe un secreto.
-
-2. Define:
-
-* tiempo de vida
-* número máximo de visualizaciones
-
-3. El backend:
-
-* genera una clave AES aleatoria
-* cifra el secreto
-* almacena únicamente el texto cifrado
-* guarda el secreto temporalmente en Redis
-
-4. Se genera un enlace único.
-
-5. Cuando el destinatario abre el enlace:
-
-* el secreto se descifra
-* disminuye el contador de vistas
-* cuando llega a cero, el secreto se elimina
-
-Si el TTL expira, Redis elimina automáticamente el secreto.
-
----
-
-# Estructura del proyecto
-
-```
-LastSecret/
-│
-├── app/
-│   ├── main.py
-│   ├── models.py
-│   ├── security.py
-│   ├── storage.py
-│   │
-│   ├── static/
-│   │   ├── style.css
-│   │   └── script.js
-│   │
-│   └── templates/
-│       ├── index.html
-│       ├── reveal.html
-│       └── expired.html
-│
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
-```
-
----
-
-# Instalación
-
-## Requisitos
-
-* Git
 * Docker
 * Docker Compose
 
----
+## Arquitectura
 
-## Clonar el proyecto
-
-```bash
-git clone https://github.com/TU-USUARIO/LastSecret.git
-
-cd LastSecret
+```text
+Usuario
+   │
+   ▼
+Frontend
+HTML / CSS / JavaScript
+   │
+   ▼
+FastAPI
+   │
+   ├── Validación
+   ├── Cifrado AES-256-GCM
+   │
+   ▼
+Redis
+TTL + almacenamiento temporal
 ```
 
----
+## Flujo principal
 
-## Ejecutar
+1. El usuario crea un secreto y define su duración y límite de visualizaciones.
+2. FastAPI cifra el contenido.
+3. El secreto cifrado se almacena temporalmente en Redis.
+4. Se genera un enlace único.
+5. El destinatario accede mediante el enlace.
+6. El sistema valida las condiciones y permite revelar el contenido.
+7. Al expirar el TTL o alcanzar el límite de visualizaciones, el secreto deja de estar disponible.
 
-```bash
-docker-compose up --build
-```
+## API principal
 
-La aplicación estará disponible en
+### Crear secreto
 
-```
-http://localhost:8000
-```
-
----
-
-# API
-
-## Crear secreto
-
-```
+```http
 POST /api/secrets
 ```
-
-Ejemplo
 
 ```json
 {
@@ -183,68 +86,56 @@ Ejemplo
 }
 ```
 
-Respuesta
+### Revelar secreto
 
-```json
-{
-  "id": "...",
-  "url": "/s/...",
-  "ttl_seconds": 3600
-}
-```
-
----
-
-## Revelar secreto
-
-```
+```http
 POST /api/secrets/{id}/reveal
 ```
 
-Respuesta
+## Seguridad
 
-```json
-{
-  "secret": "Mi información privada",
-  "views_left": 2
-}
+* AES-256-GCM.
+* Nonce independiente por secreto.
+* Identificadores URL-safe.
+* TTL gestionado mediante Redis.
+* Eliminación por límite de visualizaciones.
+* El contenido en texto plano no se almacena directamente en Redis.
+
+## Ejecución
+
+### Requisitos
+
+* Git
+* Docker
+* Docker Compose
+
+```bash
+git clone https://github.com/Edwward2/LastSecret.git
+cd LastSecret
+docker compose up --build
 ```
 
----
+Aplicación disponible en:
 
-# Seguridad
+```text
+http://localhost:8000
+```
 
-Cada secreto utiliza una clave AES independiente.
+## Qué demuestra este proyecto
 
-Características implementadas:
+Este proyecto forma parte de mi portafolio de desarrollo y demuestra experiencia práctica en:
 
-* AES-256-GCM
-* Nonce aleatorio por secreto
-* Identificadores URL-safe
-* Eliminación automática por TTL
-* Eliminación automática por límite de vistas
-* Nunca se almacena el texto plano en Redis
+* Desarrollo de APIs REST.
+* Python y FastAPI.
+* Integración con Redis.
+* Manejo de datos temporales.
+* Conceptos de seguridad y cifrado.
+* Desarrollo frontend básico.
+* Dockerización y despliegue local.
+* Diseño de una aplicación backend completa.
 
----
-
-# Estado del proyecto
-
-Versión actual:
-
-* Compartición de secretos de texto
-* TTL configurable
-* Múltiples visualizaciones
-* Frontend funcional
-* Dockerizado
-
-
-
-# Autor
+## Autor
 
 **Eduardo Muñoz**
 
-Proyecto desarrollado como parte de mi portafolio de desarrollo Backend utilizando Python, FastAPI, Redis, Docker y criptografía aplicada.
-
-
-``` (`index`, `reveal` y `expired`). Un proyecto con imágenes suele causar una mejor impresión que uno con solo texto.
-```
+Ingeniero en Informática | Automatización · Datos · IA Aplicada
